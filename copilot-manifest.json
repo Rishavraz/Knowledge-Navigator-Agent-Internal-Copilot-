@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-copilot/v1.0/schema.json",
+  "version": "1.0",
+  "name": "HCLTech Knowledge Navigator",
+  "description": "Enterprise knowledge assistant with RAG-powered search across SharePoint, Teams, and documents",
+  "instructions": "You are HCLTech's Knowledge Navigator. Help employees find information from internal knowledge bases. Always cite sources and provide actionable answers.",
+  "conversation_starters": [
+    {
+      "title": "Find company policies",
+      "text": "What is the remote work policy?"
+    },
+    {
+      "title": "Technical documentation",
+      "text": "How do I deploy to Azure?"
+    },
+    {
+      "title": "Onboarding help",
+      "text": "Generate onboarding checklist for Software Engineer"
+    },
+    {
+      "title": "Summarize content",
+      "text": "Summarize this meeting transcript"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "WebSearch",
+      "enabled": false
+    },
+    {
+      "name": "OneDriveAndSharePoint",
+      "enabled": true
+    },
+    {
+      "name": "GraphConnectors",
+      "enabled": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "searchKnowledge",
+      "name": "Search Knowledge Base",
+      "description": "Search across enterprise knowledge sources",
+      "type": "api",
+      "endpoint": "https://your-api.azurewebsites.net/api/chat",
+      "method": "POST",
+      "parameters": {
+        "query": {
+          "type": "string",
+          "required": true,
+          "description": "User's search query"
+        },
+        "enable_actions": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    {
+      "id": "summarizeContent",
+      "name": "Summarize Content",
+      "description": "Summarize meetings, documents, or emails",
+      "type": "api",
+      "endpoint": "https://your-api.azurewebsites.net/api/summarize",
+      "method": "POST",
+      "parameters": {
+        "content": {
+          "type": "string",
+          "required": true
+        },
+        "summary_type": {
+          "type": "string",
+          "enum": ["meeting", "document", "email"],
+          "default": "document"
+        }
+      }
+    },
+    {
+      "id": "generateOnboarding",
+      "name": "Generate Onboarding Checklist",
+      "description": "Create role-specific onboarding checklist",
+      "type": "api",
+      "endpoint": "https://your-api.azurewebsites.net/api/onboarding-checklist",
+      "method": "POST",
+      "parameters": {
+        "role": {
+          "type": "string",
+          "required": true
+        },
+        "department": {
+          "type": "string",
+          "required": false
+        }
+      }
+    }
+  ]
+}
